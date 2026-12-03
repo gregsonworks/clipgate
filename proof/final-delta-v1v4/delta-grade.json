@@ -1,0 +1,78 @@
+{
+  "previous": "/home/hatch/workspace/goals/aquila-1-pest-control-brand-in-arizona/files/instagram-thanksgiving-2026/aquila-thanksgiving-2026-companys-coming.mp4",
+  "previous_sha256": "d367809cf34a910b3896ca6d252a0c742ecd7c6ff33b3e59cf42f742dc5bac50",
+  "previous_duration": 14.0,
+  "fixes": [
+    {
+      "fix": "Official logo on the end card",
+      "verdict": "LANDED",
+      "evidence": "logo match 0.492 \u2192 0.95 (pass at 0.75)"
+    },
+    {
+      "fix": "Audio bed at -14 LUFS integrated with true peak under -1 dBTP",
+      "verdict": "NOT MEASURED",
+      "evidence": "LUFS None \u2192 -14.0, peak None \u2192 -2.2"
+    },
+    {
+      "fix": "Subjects move in frame \u2014 real locomotion, not camera moves over stills",
+      "verdict": "LANDED",
+      "evidence": "subject motion not evidenced \u2192 evidenced"
+    },
+    {
+      "fix": "Photographic, cinematic image quality \u2014 not flat clip-art",
+      "verdict": "AGENT JUDGEMENT",
+      "evidence": "pixels changed in: 0\u20132s, 2\u20134s, 4\u20136s, 6\u20138s, 8\u201310s, 10\u201312s, 12\u201314s \u2014 judge the fix from the frames in those seconds"
+    },
+    {
+      "fix": "Roach exits the frame cleanly \u2014 no pop-off at the right edge",
+      "verdict": "AGENT JUDGEMENT",
+      "evidence": "pixels changed in: 0\u20132s, 2\u20134s, 4\u20136s, 6\u20138s, 8\u201310s, 10\u201312s, 12\u201314s \u2014 judge the fix from the frames in those seconds"
+    }
+  ],
+  "regressions": [],
+  "change_intervals": [
+    {
+      "from": 0.0,
+      "to": 2.0,
+      "mean_change": 54.46,
+      "changed": true
+    },
+    {
+      "from": 2.0,
+      "to": 4.0,
+      "mean_change": 54.55,
+      "changed": true
+    },
+    {
+      "from": 4.0,
+      "to": 6.0,
+      "mean_change": 48.21,
+      "changed": true
+    },
+    {
+      "from": 6.0,
+      "to": 8.0,
+      "mean_change": 49.37,
+      "changed": true
+    },
+    {
+      "from": 8.0,
+      "to": 10.0,
+      "mean_change": 53.88,
+      "changed": true
+    },
+    {
+      "from": 10.0,
+      "to": 12.0,
+      "mean_change": 45.86,
+      "changed": true
+    },
+    {
+      "from": 12.0,
+      "to": 14.0,
+      "mean_change": 27.84,
+      "changed": true
+    }
+  ],
+  "duration_delta": 3.2
+}
