@@ -1,0 +1,278 @@
+{
+  "source": "/home/hatch/workspace/goals/aquila-1-pest-control-brand-in-arizona/files/instagram-thanksgiving-2026/aquila-thanksgiving-2026-companys-coming.mp4",
+  "title": "aquila-thanksgiving-2026-companys-coming",
+  "maker": null,
+  "duration_seconds": 14.0,
+  "chapters": [],
+  "frames": [
+    {
+      "time": 0.0,
+      "stamp": "00:00",
+      "file": "frames/frame-0000.jpg",
+      "reason": "periodic"
+    },
+    {
+      "time": 2.0,
+      "stamp": "00:02",
+      "file": "frames/frame-0002.jpg",
+      "reason": "periodic"
+    },
+    {
+      "time": 4.0,
+      "stamp": "00:04",
+      "file": "frames/frame-0004.jpg",
+      "reason": "periodic"
+    },
+    {
+      "time": 6.0,
+      "stamp": "00:06",
+      "file": "frames/frame-0006.jpg",
+      "reason": "periodic"
+    },
+    {
+      "time": 8.0,
+      "stamp": "00:08",
+      "file": "frames/frame-0008.jpg",
+      "reason": "periodic"
+    },
+    {
+      "time": 10.0,
+      "stamp": "00:10",
+      "file": "frames/frame-0010.jpg",
+      "reason": "periodic"
+    },
+    {
+      "time": 12.0,
+      "stamp": "00:12",
+      "file": "frames/frame-0012.jpg",
+      "reason": "end-card window"
+    },
+    {
+      "time": 13.0,
+      "stamp": "00:13",
+      "file": "frames/frame-0013.jpg",
+      "reason": "end-card window"
+    },
+    {
+      "time": 13.95,
+      "stamp": "00:14",
+      "file": "frames/frame-0014.jpg",
+      "reason": "final frame"
+    }
+  ],
+  "frame_stats": {
+    "count": 9,
+    "worst_gap_seconds": 2.0,
+    "max_gap_target": 3,
+    "gap_fills": 0,
+    "scenes_detected": 0
+  },
+  "segments": 0,
+  "transcript_route": "no audio track \u2014 nothing to transcribe",
+  "context_terms": [
+    "Aquila",
+    "Thanksgiving",
+    "2026",
+    "Companys",
+    "Coming"
+  ],
+  "low_confidence": {
+    "threshold": 0.5,
+    "flagged_count": 0,
+    "total_words": 0,
+    "words": []
+  },
+  "diarization": null,
+  "needs_review": false,
+  "probe_format": {
+    "filename": "/home/hatch/workspace/tools/video-watcher/output/final-tg-v1/work/source/aquila-thanksgiving-2026-companys-coming.mp4",
+    "nb_streams": 1,
+    "nb_programs": 0,
+    "nb_stream_groups": 0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "format_long_name": "QuickTime / MOV",
+    "start_time": "0.000000",
+    "duration": "14.000000",
+    "size": "1006893",
+    "bit_rate": "575367",
+    "probe_score": 100,
+    "tags": {
+      "major_brand": "isom",
+      "minor_version": "512",
+      "compatible_brands": "isomiso2avc1mp41",
+      "encoder": "Lavf62.12.102"
+    }
+  },
+  "render_sha256": "d367809cf34a910b3896ca6d252a0c742ecd7c6ff33b3e59cf42f742dc5bac50",
+  "has_audio": false,
+  "verified_specs": {
+    "video_codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "pixel_format": "yuv420p",
+    "color_range": "tv",
+    "color_space": "bt709",
+    "color_transfer": null,
+    "color_primaries": null,
+    "audio_codec": null,
+    "faststart": true,
+    "fps": 30.0
+  },
+  "audio_measurements": null,
+  "motion": {
+    "intervals": [
+      {
+        "from": 0.0,
+        "to": 2.0,
+        "mean_ydif": 0.39,
+        "center_ydif": 0.74,
+        "corner_ydif": 0.78,
+        "class": "no change evidenced"
+      },
+      {
+        "from": 2.0,
+        "to": 4.0,
+        "mean_ydif": 0.44,
+        "center_ydif": 0.98,
+        "corner_ydif": 2.15,
+        "class": "no change evidenced"
+      },
+      {
+        "from": 4.0,
+        "to": 6.0,
+        "mean_ydif": 0.69,
+        "center_ydif": 1.56,
+        "corner_ydif": 0.58,
+        "class": "no change evidenced"
+      },
+      {
+        "from": 6.0,
+        "to": 8.0,
+        "mean_ydif": 0.7,
+        "center_ydif": 1.73,
+        "corner_ydif": 1.13,
+        "class": "weak change"
+      },
+      {
+        "from": 8.0,
+        "to": 10.0,
+        "mean_ydif": 1.48,
+        "center_ydif": 2.54,
+        "corner_ydif": 1.14,
+        "class": "localised change \u2014 subject motion evidenced"
+      },
+      {
+        "from": 10.0,
+        "to": 12.0,
+        "mean_ydif": 9.22,
+        "center_ydif": 14.09,
+        "corner_ydif": 6.45,
+        "class": "localised change \u2014 subject motion evidenced"
+      },
+      {
+        "from": 12.0,
+        "to": 13.0,
+        "mean_ydif": 0.14,
+        "center_ydif": 0.26,
+        "corner_ydif": 0.0,
+        "class": "no change evidenced"
+      },
+      {
+        "from": 13.0,
+        "to": 13.95,
+        "mean_ydif": 1.2,
+        "center_ydif": 1.8,
+        "corner_ydif": 1.0,
+        "class": "weak change"
+      },
+      {
+        "from": 13.95,
+        "to": 14.0,
+        "mean_ydif": 0.0,
+        "center_ydif": 0.0,
+        "corner_ydif": 0.0,
+        "class": "no change evidenced"
+      }
+    ],
+    "subject_motion": true,
+    "abrupt_changes": [
+      {
+        "t": 11.5,
+        "ydif": 25.7618
+      },
+      {
+        "t": 11.75,
+        "ydif": 44.7855
+      }
+    ],
+    "mean_ydif": 1.94
+  },
+  "integrity": {
+    "decode_errors": [],
+    "freeze_spans": [
+      {
+        "start": 0.9,
+        "end": 3.5,
+        "duration": 2.6
+      },
+      {
+        "start": 3.5,
+        "end": 4.266667,
+        "duration": 0.766667
+      },
+      {
+        "start": 10.2,
+        "end": 11.3,
+        "duration": 1.1
+      },
+      {
+        "start": 11.9,
+        "end": 13.666667,
+        "duration": 1.766667
+      }
+    ],
+    "seam_diff": 66.98,
+    "decode_error_count": 0
+  },
+  "logo_match": {
+    "score": 0.451,
+    "scale": 0.25,
+    "x": 135,
+    "y": 211,
+    "pass": false,
+    "frame": "frames/frame-0012.jpg"
+  },
+  "requirements": [
+    {
+      "requirement": "Photographic, cinematic image quality \u2014 not flat clip-art",
+      "status": "AGENT JUDGEMENT",
+      "evidence": "frames/index.md + manifest.json"
+    },
+    {
+      "requirement": "Subjects move in frame \u2014 real locomotion, not camera moves over stills",
+      "status": "PASS",
+      "evidence": "subject motion evidenced (localised change) in the motion table"
+    },
+    {
+      "requirement": "Official logo on the end card",
+      "status": "FAIL",
+      "evidence": "reference template match on the end-card window (best frame frames/frame-0012.jpg): score 0.451 (pass at 0.75), scale 0.25"
+    },
+    {
+      "requirement": "Same location continuity across the scenes of one piece",
+      "status": "AGENT JUDGEMENT",
+      "evidence": "frames/index.md + manifest.json"
+    },
+    {
+      "requirement": "End card present, cream-on-dark text",
+      "status": "AGENT JUDGEMENT",
+      "evidence": "frames/index.md + manifest.json"
+    },
+    {
+      "requirement": "Service beat present (house standard)",
+      "status": "AGENT JUDGEMENT",
+      "evidence": "frames/index.md + manifest.json"
+    }
+  ],
+  "delta": null
+}
