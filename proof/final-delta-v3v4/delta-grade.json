@@ -1,0 +1,74 @@
+{
+  "previous": "/home/hatch/workspace/goals/aquila-1-pest-control-brand-in-arizona/files/instagram-thanksgiving-2026-v3/aquila-thanksgiving-2026-v3-companys-coming.mp4",
+  "previous_sha256": "1efccc357854b107ba57ee151bfd4bd7ebd2be6d2392f58381c8119692d7674b",
+  "previous_duration": 14.7,
+  "fixes": [
+    {
+      "fix": "Official logo on the end card",
+      "verdict": "LANDED",
+      "evidence": "logo match 0.492 \u2192 0.95 (pass at 0.75)"
+    },
+    {
+      "fix": "Audio bed at -14 LUFS integrated with true peak under -1 dBTP",
+      "verdict": "HELD (was already right)",
+      "evidence": "LUFS -14.0 \u2192 -14.0, peak -2.2 \u2192 -2.2"
+    },
+    {
+      "fix": "Subjects move in frame \u2014 real locomotion, not camera moves over stills",
+      "verdict": "HELD (was already right)",
+      "evidence": "subject motion evidenced \u2192 evidenced"
+    }
+  ],
+  "regressions": [],
+  "change_intervals": [
+    {
+      "from": 0.0,
+      "to": 2.0,
+      "mean_change": 0.0,
+      "changed": false
+    },
+    {
+      "from": 2.0,
+      "to": 4.0,
+      "mean_change": 0.0,
+      "changed": false
+    },
+    {
+      "from": 4.0,
+      "to": 6.0,
+      "mean_change": 0.0,
+      "changed": false
+    },
+    {
+      "from": 6.0,
+      "to": 8.0,
+      "mean_change": 0.0,
+      "changed": false
+    },
+    {
+      "from": 8.0,
+      "to": 10.0,
+      "mean_change": 0.06,
+      "changed": false
+    },
+    {
+      "from": 10.0,
+      "to": 12.0,
+      "mean_change": 0.41,
+      "changed": false
+    },
+    {
+      "from": 12.0,
+      "to": 14.0,
+      "mean_change": 29.23,
+      "changed": true
+    },
+    {
+      "from": 14.0,
+      "to": 14.7,
+      "mean_change": 24.22,
+      "changed": true
+    }
+  ],
+  "duration_delta": 2.5
+}
