@@ -1,0 +1,253 @@
+{
+  "source": "/home/hatch/workspace/goals/aquila-1-pest-control-brand-in-arizona/files/instagram-reels-2026-11-14/reel-02-november-move-in.mp4",
+  "title": "reel-02-november-move-in",
+  "maker": null,
+  "duration_seconds": 14.0,
+  "chapters": [],
+  "frames": [
+    {
+      "time": 0.0,
+      "stamp": "00:00",
+      "file": "frames/frame-0000.jpg",
+      "reason": "periodic"
+    },
+    {
+      "time": 2.0,
+      "stamp": "00:02",
+      "file": "frames/frame-0002.jpg",
+      "reason": "periodic"
+    },
+    {
+      "time": 4.0,
+      "stamp": "00:04",
+      "file": "frames/frame-0004.jpg",
+      "reason": "periodic"
+    },
+    {
+      "time": 6.0,
+      "stamp": "00:06",
+      "file": "frames/frame-0006.jpg",
+      "reason": "periodic"
+    },
+    {
+      "time": 8.0,
+      "stamp": "00:08",
+      "file": "frames/frame-0008.jpg",
+      "reason": "periodic"
+    },
+    {
+      "time": 10.0,
+      "stamp": "00:10",
+      "file": "frames/frame-0010.jpg",
+      "reason": "periodic"
+    },
+    {
+      "time": 12.0,
+      "stamp": "00:12",
+      "file": "frames/frame-0012.jpg",
+      "reason": "end-card window"
+    },
+    {
+      "time": 13.0,
+      "stamp": "00:13",
+      "file": "frames/frame-0013.jpg",
+      "reason": "end-card window"
+    },
+    {
+      "time": 13.95,
+      "stamp": "00:14",
+      "file": "frames/frame-0014.jpg",
+      "reason": "final frame"
+    }
+  ],
+  "frame_stats": {
+    "count": 9,
+    "worst_gap_seconds": 2.0,
+    "max_gap_target": 3,
+    "gap_fills": 0,
+    "scenes_detected": 0
+  },
+  "segments": 0,
+  "transcript_route": "no audio track \u2014 nothing to transcribe",
+  "context_terms": [
+    "Reel",
+    "02",
+    "November",
+    "Move",
+    "In"
+  ],
+  "low_confidence": {
+    "threshold": 0.5,
+    "flagged_count": 0,
+    "total_words": 0,
+    "words": []
+  },
+  "diarization": null,
+  "needs_review": false,
+  "probe_format": {
+    "filename": "/home/hatch/workspace/tools/video-watcher/output/final-reel02/work/source/reel-02-november-move-in.mp4",
+    "nb_streams": 1,
+    "nb_programs": 0,
+    "nb_stream_groups": 0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "format_long_name": "QuickTime / MOV",
+    "start_time": "0.000000",
+    "duration": "14.000000",
+    "size": "14984460",
+    "bit_rate": "8562548",
+    "probe_score": 100,
+    "tags": {
+      "major_brand": "isom",
+      "minor_version": "512",
+      "compatible_brands": "isomiso2avc1mp41",
+      "encoder": "Lavf62.12.102"
+    }
+  },
+  "render_sha256": "18b829535b88993a60771ee6908791a0ea4ec31c7f9770184a4c5fc62b9792c0",
+  "has_audio": false,
+  "verified_specs": {
+    "video_codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "pixel_format": "yuv420p",
+    "color_range": "tv",
+    "color_space": "bt709",
+    "color_transfer": null,
+    "color_primaries": null,
+    "audio_codec": null,
+    "faststart": true,
+    "fps": 30.0
+  },
+  "audio_measurements": null,
+  "motion": {
+    "intervals": [
+      {
+        "from": 0.0,
+        "to": 2.0,
+        "mean_ydif": 1.83,
+        "center_ydif": 1.52,
+        "corner_ydif": 1.19,
+        "class": "weak change"
+      },
+      {
+        "from": 2.0,
+        "to": 4.0,
+        "mean_ydif": 5.69,
+        "center_ydif": 8.52,
+        "corner_ydif": 2.44,
+        "class": "global change \u2014 camera move or transition"
+      },
+      {
+        "from": 4.0,
+        "to": 6.0,
+        "mean_ydif": 7.39,
+        "center_ydif": 12.43,
+        "corner_ydif": 3.54,
+        "class": "localised change \u2014 subject motion evidenced"
+      },
+      {
+        "from": 6.0,
+        "to": 8.0,
+        "mean_ydif": 2.54,
+        "center_ydif": 4.34,
+        "corner_ydif": 1.54,
+        "class": "localised change \u2014 subject motion evidenced"
+      },
+      {
+        "from": 8.0,
+        "to": 10.0,
+        "mean_ydif": 6.94,
+        "center_ydif": 13.61,
+        "corner_ydif": 1.95,
+        "class": "localised change \u2014 subject motion evidenced"
+      },
+      {
+        "from": 10.0,
+        "to": 12.0,
+        "mean_ydif": 7.6,
+        "center_ydif": 13.48,
+        "corner_ydif": 7.71,
+        "class": "localised change \u2014 subject motion evidenced"
+      },
+      {
+        "from": 12.0,
+        "to": 13.0,
+        "mean_ydif": 8.11,
+        "center_ydif": 13.08,
+        "corner_ydif": 9.23,
+        "class": "localised change \u2014 subject motion evidenced"
+      },
+      {
+        "from": 13.0,
+        "to": 13.95,
+        "mean_ydif": 5.17,
+        "center_ydif": 7.39,
+        "corner_ydif": 2.74,
+        "class": "global change \u2014 camera move or transition"
+      },
+      {
+        "from": 13.95,
+        "to": 14.0,
+        "mean_ydif": 0.0,
+        "center_ydif": 0.0,
+        "corner_ydif": 0.0,
+        "class": "no change evidenced"
+      }
+    ],
+    "subject_motion": true,
+    "abrupt_changes": [],
+    "mean_ydif": 5.52
+  },
+  "integrity": {
+    "decode_errors": [],
+    "freeze_spans": [],
+    "seam_diff": 2.29,
+    "decode_error_count": 0
+  },
+  "logo_match": {
+    "score": 0.633,
+    "scale": 0.25,
+    "x": 209,
+    "y": 53,
+    "pass": false,
+    "frame": "frames/frame-0013.jpg"
+  },
+  "requirements": [
+    {
+      "requirement": "Photographic, cinematic image quality \u2014 not flat clip-art",
+      "status": "AGENT JUDGEMENT",
+      "evidence": "frames/index.md + manifest.json"
+    },
+    {
+      "requirement": "Subjects move in frame \u2014 real locomotion, not camera moves over stills",
+      "status": "PASS",
+      "evidence": "subject motion evidenced (localised change) in the motion table"
+    },
+    {
+      "requirement": "Official logo on the end card",
+      "status": "FAIL",
+      "evidence": "reference template match on the end-card window (best frame frames/frame-0013.jpg): score 0.633 (pass at 0.75), scale 0.25"
+    },
+    {
+      "requirement": "Same location continuity across the scenes of one piece",
+      "status": "AGENT JUDGEMENT",
+      "evidence": "frames/index.md + manifest.json"
+    },
+    {
+      "requirement": "End card present, cream-on-dark text",
+      "status": "AGENT JUDGEMENT",
+      "evidence": "frames/index.md + manifest.json"
+    },
+    {
+      "requirement": "Service beat present (house standard)",
+      "status": "AGENT JUDGEMENT",
+      "evidence": "frames/index.md + manifest.json"
+    },
+    {
+      "requirement": "Seamless loop",
+      "status": "PASS",
+      "evidence": "first/final frame difference 2.29 (seamless at \u22648.0)"
+    }
+  ],
+  "delta": null
+}
