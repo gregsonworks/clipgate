@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Global-motion runner for the Video Watcher (motion fix, 2026-12-01).
 
-Invoked by watch.py with the cv2 venv python, the same pattern as
-whisper_runner.py. Separates camera moves over stills (push-ins,
+Invoked by watch.py with the interpreter named by CLIPGATE_CV2_PYTHON
+(default: the project .venv), the same pattern as whisper_runner.py.
+That interpreter needs opencv and numpy installed. Separates camera moves over stills (push-ins,
 pans) from subject locomotion by fitting a global partial-affine
 transform (scale + rotation + translation) to ORB feature matches
 between consecutive sampled frames (RANSAC), then measuring the
