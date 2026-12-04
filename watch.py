@@ -18,29 +18,38 @@ The package lands in output/<slug>/ next to this script:
                    judgement sections marked for the watching agent)
   manifest.json    probe data and provenance
 
-Built on house parts, nothing reinvented:
-  download     ~/workspace/tools/yt-dlp
-  probe/frames ffmpeg + ffprobe (system, 8.1.2)
+Built on standard parts, nothing house-specific. Every tool, model,
+and directory below resolves from an environment variable with a
+portable default; see the README Setup section for the full table.
+  download     yt-dlp (CLIPGATE_YT_DLP, default: yt-dlp on PATH)
+  probe/frames ffmpeg + ffprobe on PATH
   transcript   captions first when the source carries its own AND they
                cover the video (manual preferred, then auto-generated,
                pulled by yt-dlp as WebVTT and de-rolled). Coverage rule
                (Battery v1 failure mode 4): captions are accepted whole
                only at >=95% tail coverage; at partial coverage the
                uncovered head/tail is transcribed from audio and merged,
-               so no speech is silently dropped. Otherwise the house
-               whisper route: whisper_runner.py under
-               ~/workspace/tools/stt-venv (faster-whisper, local model at
-               ~/workspace/models/whisper-small), which keeps per-word
+               so no speech is silently dropped. Otherwise the local
+               whisper route: whisper_runner.py run by the interpreter
+               named by CLIPGATE_STT_PYTHON (default: the project .venv
+               from the README setup) with faster-whisper and the model
+               named by CLIPGATE_WHISPER_MODEL (default "small", a
+               faster-whisper model name downloaded on first use, or a
+               path to a local model directory), which keeps per-word
                probabilities and takes a context prompt built from the
-               title / channel / chapter names (context biasing). If the
-               runner fails, the resumable helper
-               /opt/muse/assets/audio/transcribe_chunks.py is the
-               fallback (no probabilities, no biasing on that route).
-  diarization  diarize_runner.py under ~/workspace/tools/diar-venv
-               (sherpa-onnx: pyannote segmentation 3.0 + ERes2Net
-               speaker embeddings + clustering), all local. Speaker
-               turns land in speakers.json and as speaker-change
-               markers in transcript.md.
+               title / channel / chapter names (context biasing). If
+               the runner fails and CLIPGATE_TRANSCRIBE_HELPER names a
+               chunked transcribe helper, that helper is the fallback
+               (no probabilities, no biasing on that route); with no
+               helper configured, a runner failure is a hard error.
+  diarization  diarize_runner.py run by the interpreter named by
+               CLIPGATE_DIAR_PYTHON (sherpa-onnx: pyannote
+               segmentation 3.0 + ERes2Net speaker embeddings +
+               clustering), all local, models in the directory named
+               by CLIPGATE_DIAR_MODEL_DIR. Speaker turns land in
+               speakers.json and as speaker-change markers in
+               transcript.md. Diarization is optional: without the
+               models or the package it is skipped, never fatal.
 
 Fix round Nov 26, 2026 (Proving Battery v1 -> v2): distribution-aware
 frame sampling (a guaranteed maximum frame gap; the dense rescue now
@@ -55,6 +64,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -62,15 +72,48 @@ import sys
 from pathlib import Path
 
 TOOL_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = TOOL_DIR / "output"
-YT_DLP = Path.home() / "workspace/tools/yt-dlp"
-STT_PYTHON = Path.home() / "workspace/tools/stt-venv/bin/python"
-TRANSCRIBE_HELPER = Path("/opt/muse/assets/audio/transcribe_chunks.py")
-WHISPER_MODEL = Path.home() / "workspace/models/whisper-small"
+
+
+def _env(name: str) -> str | None:
+    value = os.environ.get(name)
+    if value is None:
+        return None
+    return value.strip() or None
+
+
+def _venv_python() -> Path | None:
+    """The project virtualenv's interpreter, if the venv exists."""
+    for cand in (TOOL_DIR / ".venv" / "bin" / "python",
+                 TOOL_DIR / ".venv" / "Scripts" / "python.exe"):
+        if cand.exists():
+            return cand
+    return None
+
+
+def _lane_python(env_name: str) -> Path:
+    """Interpreter for one runner lane (whisper, diarization, motion).
+
+    Resolution order: the env var, the project .venv (the README
+    setup creates one venv that serves every lane), then the
+    interpreter running watch.py itself.
+    """
+    raw = _env(env_name)
+    if raw:
+        return Path(raw).expanduser()
+    return _venv_python() or Path(sys.executable)
+
+
+OUTPUT_DIR = Path(_env("CLIPGATE_OUTPUT_DIR")
+                  or TOOL_DIR / "output").expanduser()
+YT_DLP = _env("CLIPGATE_YT_DLP") or shutil.which("yt-dlp") or "yt-dlp"
+STT_PYTHON = _lane_python("CLIPGATE_STT_PYTHON")
+_helper = _env("CLIPGATE_TRANSCRIBE_HELPER")
+TRANSCRIBE_HELPER = Path(_helper).expanduser() if _helper else None
+WHISPER_MODEL = _env("CLIPGATE_WHISPER_MODEL") or "small"
 WHISPER_RUNNER = TOOL_DIR / "whisper_runner.py"
-DIAR_PYTHON = Path.home() / "workspace/tools/diar-venv/bin/python"
+DIAR_PYTHON = _lane_python("CLIPGATE_DIAR_PYTHON")
 DIAR_RUNNER = TOOL_DIR / "diarize_runner.py"
-CV2_PYTHON = Path.home() / "workspace/tools/cv2venv/bin/python"
+CV2_PYTHON = _lane_python("CLIPGATE_CV2_PYTHON")
 MOTION_RUNNER = TOOL_DIR / "motion_runner.py"
 # Global-motion verdict thresholds (motion fix, 2026-12-01; calibrated
 # in the motion lab on the six-render Aquila test set: camera-move
@@ -79,9 +122,11 @@ MOTION_RUNNER = TOOL_DIR / "motion_runner.py"
 # thresholds sit in the empty band between the measured classes).
 GLOBAL_OUT_SHARE_MIN = 0.12
 GLOBAL_RESID_P90_MIN = 3.5
-DIAR_SEG_MODEL = TOOL_DIR / "models-diar" / \
+DIAR_MODEL_DIR = Path(_env("CLIPGATE_DIAR_MODEL_DIR")
+                      or TOOL_DIR / "models-diar").expanduser()
+DIAR_SEG_MODEL = DIAR_MODEL_DIR / \
     "sherpa-onnx-pyannote-segmentation-3-0" / "model.onnx"
-DIAR_EMB_MODEL = TOOL_DIR / "models-diar" / "embedding.onnx"
+DIAR_EMB_MODEL = DIAR_MODEL_DIR / "embedding.onnx"
 
 
 def run(cmd: list[str], **kw) -> subprocess.CompletedProcess:
@@ -214,8 +259,11 @@ def acquire(source: str, work: Path) -> tuple[Path, dict]:
     src_dir = work / "source"
     src_dir.mkdir(parents=True, exist_ok=True)
     if re.match(r"https?://", source):
-        if not YT_DLP.exists():
-            raise fail(f"yt-dlp not found at {YT_DLP}")
+        if shutil.which(YT_DLP) is None \
+                and not Path(YT_DLP).expanduser().exists():
+            raise fail(f"yt-dlp not found (looked for {YT_DLP!r}); "
+                       "install yt-dlp or set CLIPGATE_YT_DLP to its "
+                       "path (see README Setup)")
         res = run([str(YT_DLP), "--no-playlist", "--write-info-json",
                    "-f", "bv*[height<=720]+ba/b[height<=720]/b",
                    "--merge-output-format", "mp4",
@@ -744,7 +792,7 @@ def label_transitions(frames: list[dict], frames_dir: Path) -> None:
 
 
 def audio_spec_ok(meas: dict | None) -> bool | None:
-    """True/False against the house audio spec; None when no audio."""
+    """True/False against the watcher's audio spec; None when no audio."""
     if meas is None:
         return None
     if meas.get("all_silence"):
@@ -1076,7 +1124,7 @@ def build_context_prompt(info: dict) -> tuple[str, list[str]]:
 def group_words(words: list[dict], flag_threshold: float) -> list[dict]:
     """Group a flat word list into transcript segments.
 
-    Same shape the house helper produces: a new segment on a >1s gap
+    Same shape the chunked helper produces: a new segment on a >1s gap
     or when the span passes 30s. Each segment carries its flagged
     low-confidence words (probability under flag_threshold).
     """
@@ -1104,6 +1152,11 @@ def run_whisper_runner(audio: Path, work: Path, language: str | None,
                        prompt: str, flag_threshold: float,
                        threads: int, tag: str) -> list[dict] | None:
     """One faster-whisper pass via whisper_runner.py; None on failure."""
+    if not STT_PYTHON.exists():
+        print(f"whisper runner skipped: interpreter not found at "
+              f"{STT_PYTHON} (set CLIPGATE_STT_PYTHON; see README "
+              "Setup)", file=sys.stderr)
+        return None
     work.mkdir(parents=True, exist_ok=True)
     out_json = work / f"whisper-{tag}.json"
     cmd = [str(STT_PYTHON), str(WHISPER_RUNNER),
@@ -1135,6 +1188,13 @@ def run_whisper_runner(audio: Path, work: Path, language: str | None,
 
 
 def transcribe(audio: Path, work: Path, language: str | None) -> Path:
+    if TRANSCRIBE_HELPER is None or not TRANSCRIBE_HELPER.exists():
+        raise fail("the whisper runner failed and no fallback "
+                   "transcription helper is available: set "
+                   "CLIPGATE_TRANSCRIBE_HELPER to a chunked "
+                   "transcribe helper (transcribe_chunks.py "
+                   "interface), or fix the whisper runner setup "
+                   "(see README Setup)")
     tdir = work / "transcription"
     cmd = [str(STT_PYTHON), str(TRANSCRIBE_HELPER),
            "--input", str(audio), "--model", str(WHISPER_MODEL),
@@ -1200,13 +1260,14 @@ def transcribe_audio(audio: Path, work: Path, language: str | None,
     segs = run_whisper_runner(audio, work, language, prompt,
                               flag_threshold, threads, tag)
     if segs is not None:
+        model_label = Path(WHISPER_MODEL).name or WHISPER_MODEL
         return segs, False, "whisper runner (faster-whisper, " \
-            "whisper-small, word probabilities kept" + \
+            f"model {model_label}, word probabilities kept" + \
             (", context-biased" if prompt else "") + ")"
     tdir = transcribe(audio, work / f"helper-{tag}", language)
     segs, needs_review = load_segments(tdir)
-    return segs, needs_review, "house helper (transcribe_chunks.py, " \
-        "fallback; no word probabilities)"
+    return segs, needs_review, "chunked helper (transcribe_chunks.py " \
+        "interface, fallback; no word probabilities)"
 
 
 def extract_audio(video: Path, work: Path) -> Path:
@@ -1251,9 +1312,11 @@ def transcribe_region(audio: Path, work: Path, start: float, end: float,
 
 def diarization_available() -> tuple[bool, str]:
     if not DIAR_PYTHON.exists():
-        return False, f"diarization venv missing at {DIAR_PYTHON}"
+        return False, f"diarization interpreter not found at " \
+            f"{DIAR_PYTHON} (set CLIPGATE_DIAR_PYTHON; see README Setup)"
     if not DIAR_SEG_MODEL.exists() or not DIAR_EMB_MODEL.exists():
-        return False, "diarization models missing under models-diar/"
+        return False, "diarization models missing under " \
+            f"{DIAR_MODEL_DIR} (see README Setup, optional models)"
     return True, ""
 
 
@@ -1592,6 +1655,11 @@ def main() -> None:
                          "REGRESSED in the delta grade")
     args = ap.parse_args()
 
+    for tool in ("ffmpeg", "ffprobe"):
+        if shutil.which(tool) is None:
+            raise fail(f"{tool} not found on PATH; install ffmpeg "
+                       "first (see README Setup)")
+
     if args.source.startswith(("http://", "https://")):
         tail = re.findall(r"[A-Za-z0-9_-]{6,}", args.source.rstrip("/"))
         provisional = slugify(tail[-1] if tail else "video")
@@ -1699,8 +1767,7 @@ def main() -> None:
             audio, work, args.language, prompt, args.flag_threshold,
             args.whisper_threads, "full")
         have_probs = "whisper runner" in route_note
-        transcript_route = f"local transcription (house route: " \
-            f"{route_note})"
+        transcript_route = f"local transcription ({route_note})"
     if not segments and not has_audio:
         transcript_route = "no audio track — nothing to transcribe"
     if not segments and has_audio:
