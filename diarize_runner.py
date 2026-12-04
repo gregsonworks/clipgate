@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Speaker diarization runner for the Video Watcher (Nov 26, 2026).
 
-Runs under the diar-venv python (sherpa-onnx). Real diarization:
+Runs under the interpreter named by CLIPGATE_DIAR_PYTHON (default:
+the project .venv), which needs sherpa-onnx installed. Real
+diarization:
 pyannote segmentation 3.0 (ONNX) + ERes2Net speaker embeddings +
 fast clustering, all local, no gated downloads, no network.
 
