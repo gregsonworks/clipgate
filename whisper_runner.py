@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Whisper runner for the Video Watcher (fix round, Nov 26, 2026).
 
-Runs under the stt-venv python (faster-whisper). Unlike the shared
-transcribe_chunks.py helper, this runner keeps per-word probabilities
-and accepts an initial prompt, which the Watcher needs for:
+Runs under the interpreter named by CLIPGATE_STT_PYTHON (default:
+the project .venv), which needs faster-whisper installed. Unlike a
+chunked transcribe_chunks.py helper, this runner keeps per-word
+probabilities and accepts an initial prompt, which the Watcher
+needs for:
 
   - context biasing (title / channel / name terms -> initial_prompt)
   - low-confidence surfacing (word probabilities in the output JSON)
@@ -59,9 +61,12 @@ def main() -> int:
     if channels > 1:
         audio = audio.reshape(-1, channels).mean(axis=1)
 
+    # A local model directory is used as-is, offline. A model name
+    # (for example "small") is downloaded by faster-whisper into its
+    # cache on first use.
     model = WhisperModel(args.model, device="cpu", compute_type="int8",
                          cpu_threads=max(1, args.threads), num_workers=1,
-                         local_files_only=True)
+                         local_files_only=Path(args.model).is_dir())
     segments, info = model.transcribe(
         audio,
         language=args.language,
